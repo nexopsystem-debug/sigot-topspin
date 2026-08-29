@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import { STORAGE_KEYS, getFromStorage, saveToStorage } from '../services/storageService';
+import { STORAGE_KEYS, getFromStorage } from '../services/storageService';
 import { Player } from '../models/Player';
 import { generateMockPlayers, parseCSV, parseGoogleFormsData } from '../utils/dataImport';
 import { syncTopspinPlayers, getLastSyncTime } from '../services/topspinSyncService';
@@ -183,7 +183,7 @@ export function PlayersPage() {
                         <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-display uppercase tracking-tight">
                             Padrón de Jugadores & Ranking
                         </h2>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                             {players.length} Atletas
                         </span>
                     </div>
@@ -193,7 +193,6 @@ export function PlayersPage() {
                 </div>
 
                 <div className="flex flex-wrap gap-2 w-full md:w-auto">
-                    
                     {/* Botón Sincronizar */}
                     <button
                         onClick={handleSyncTopspin}
@@ -207,7 +206,7 @@ export function PlayersPage() {
                     <Button
                         variant="primary"
                         onClick={() => setShowAddModal(true)}
-                        className="py-2 px-3 text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:brightness-110 rounded-xl"
+                        className="py-2 px-3 text-xs font-bold"
                     >
                         ➕ Nuevo Jugador
                     </Button>
@@ -218,7 +217,7 @@ export function PlayersPage() {
                             setImportType('google');
                             setShowImportModal(true);
                         }}
-                        className="py-2 px-3 text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 rounded-xl"
+                        className="py-2 px-3 text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750"
                     >
                         📝 Forms
                     </Button>
@@ -229,7 +228,7 @@ export function PlayersPage() {
                             setImportType('csv');
                             setShowImportModal(true);
                         }}
-                        className="py-2 px-3 text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 rounded-xl"
+                        className="py-2 px-3 text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750"
                     >
                         📄 CSV
                     </Button>
@@ -258,7 +257,7 @@ export function PlayersPage() {
                         <select
                             value={selectedClub}
                             onChange={(e) => setSelectedClub(e.target.value)}
-                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl p-2 text-xs focus:outline-none focus:ring-1 focus:ring-red-500 h-[38px] font-semibold"
+                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl p-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 h-[38px] font-semibold"
                         >
                             <option value="">Todos los Clubes</option>
                             {allClubs.map(cName => (
@@ -271,7 +270,7 @@ export function PlayersPage() {
                         <select
                             value={selectedCategory}
                             onChange={(e) => setSelectedCategory(e.target.value)}
-                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl p-2 text-xs focus:outline-none focus:ring-1 focus:ring-red-500 h-[38px] font-semibold"
+                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl p-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 h-[38px] font-semibold"
                         >
                             <option value="">Todas las Categorías</option>
                             {CATEGORIES.map(cat => (
@@ -285,23 +284,23 @@ export function PlayersPage() {
             {/* Stats KPIs */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
                 <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl text-center shadow-sm">
-                    <div className="text-2xl font-black text-red-600 dark:text-red-500 font-display">{players.length}</div>
+                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 font-display">{players.length}</div>
                     <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Total Jugadores</div>
                 </div>
                 <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl text-center shadow-sm">
-                    <div className="text-2xl font-black text-amber-500 font-display">
+                    <div className="text-2xl font-bold text-amber-500 font-display">
                         {sortedPlayers[0]?.ranking || 1798}
                     </div>
                     <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Top Rating ELO</div>
                 </div>
                 <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl text-center shadow-sm">
-                    <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-display">
+                    <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 font-display">
                         {players.reduce((sum, p) => sum + (p.victorias || 0), 0)}
                     </div>
                     <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Victorias Registradas</div>
                 </div>
                 <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl text-center shadow-sm">
-                    <div className="text-2xl font-black text-blue-600 dark:text-blue-400 font-display">
+                    <div className="text-2xl font-bold text-slate-700 dark:text-slate-300 font-display">
                         {new Set(players.map(p => p.club)).size}
                     </div>
                     <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Clubes Participantes</div>
@@ -326,16 +325,16 @@ export function PlayersPage() {
                     </button>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 justify-items-center">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     {sortedPlayers.map((player) => (
-                        <div key={player.id_nacional || player.cedula} className="relative group w-full flex justify-center">
+                        <div key={player.id_nacional || player.cedula} className="relative group">
                             <PlayerCard
                                 player={player}
                                 onClick={() => setSelectedPlayer(player)}
                             />
 
                             {/* Quick Action Buttons */}
-                            <div className="absolute top-2 right-4 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1 z-10">
+                            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1 z-10">
                                 <button
                                     onClick={(e) => {
                                         e.stopPropagation();
